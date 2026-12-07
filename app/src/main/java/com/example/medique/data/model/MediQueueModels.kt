@@ -1,7 +1,5 @@
 package com.example.medique.data.model
 
-
-
 import com.google.gson.annotations.SerializedName
 
 enum class UserRole {
@@ -11,6 +9,38 @@ enum class UserRole {
 enum class QueueStatus {
     MENUNGGU, DIPANGGIL, SELESAI, DIBATALKAN
 }
+
+// Wrapper standar respons JSON dari Backend REST API
+data class ApiResponse<T>(
+    val success: Boolean,
+    val message: String,
+    val data: T? = null
+)
+
+// ================= AUTH & USER MODELS =================
+
+data class RegisterRequest(
+    val nik: String,
+    @SerializedName("nama_lengkap") val namaLengkap: String,
+    val email: String,
+    val password: String,
+    @SerializedName("no_telepon") val noTelepon: String,
+    val alamat: String
+)
+
+data class LoginRequest(
+    val email: String,
+    val password: String
+)
+
+data class RefreshTokenRequest(
+    @SerializedName("refresh_token") val refreshToken: String
+)
+
+data class TokenPairResponse(
+    @SerializedName("access_token") val accessToken: String,
+    @SerializedName("refresh_token") val refreshToken: String
+)
 
 data class UserDto(
     val id: Int,
@@ -28,6 +58,16 @@ data class AuthResponse(
     val user: UserDto
 )
 
+// ================= POLI MODELS =================
+
+data class PoliRequest(
+    @SerializedName("kode_poli") val kodePoli: String,
+    @SerializedName("nama_poli") val namaPoli: String,
+    @SerializedName("nama_dokter_jaga") val namaDokterJaga: String,
+    @SerializedName("jam_operasional") val jamOperasional: String,
+    @SerializedName("kuota_harian") val kuotaHarian: Int
+)
+
 data class PoliDto(
     val id: Int,
     @SerializedName("kode_poli") val kodePoli: String,
@@ -36,6 +76,19 @@ data class PoliDto(
     @SerializedName("jam_operasional") val jamOperasional: String,
     @SerializedName("kuota_harian") val kuotaHarian: Int,
     @SerializedName("sisa_kuota") val sisaKuota: Int
+)
+
+// ================= PENDAFTARAN MODELS =================
+
+data class PendaftaranRequest(
+    @SerializedName("poli_id") val poliId: Int,
+    @SerializedName("tanggal_kunjungan") val tanggalKunjungan: String,
+    val keluhan: String
+)
+
+data class UpdatePendaftaranRequest(
+    val keluhan: String? = null,
+    @SerializedName("status_antrean") val statusAntrean: QueueStatus? = null
 )
 
 data class PendaftaranDto(
@@ -47,7 +100,7 @@ data class PendaftaranDto(
     @SerializedName("jam_operasional") val jamOperasional: String? = null,
     @SerializedName("nama_pasien") val namaPasien: String? = null,
     @SerializedName("tanggal_kunjungan") val tanggalKunjungan: String,
-    val keluhan: String,
+    val keluhan: String? = null,
     @SerializedName("nomor_antrean") val nomorAntrean: String,
     @SerializedName("status_antrean") val statusAntrean: QueueStatus
 )
