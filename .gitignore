@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Backend & IDE
+mediqueue-backend/node_modules/
+mediqueue-backend/.env
+.idea/gradle.xml
+.idea/misc.xml
